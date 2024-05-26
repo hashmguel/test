@@ -18,7 +18,7 @@ RUN yum -y install https://packages.endpointdev.com/rhel/7/os/x86_64/endpoint-re
     yum install -y R autoconf bzip2-devel cpio curl dnf expat gcc gcc-c++ gcc-gfortran gettext git gnupg2 \
         libSM libXmu libXt libaio-devel libcurl-devel libicu-devel libtiff libyaml-devel lsof make nano \
         openblas-threads openssl openssl-devel pango pcre-devel pcre2-devel perl-ExtUtils-MakeMaker \
-        readline-devel tcl tk tmux unzip wget which xz-devel zile zip zlib-devel && \
+        readline-devel tcl tk tmux unzip wget which xz-devel zile zip zlib-devel  bzip2 bzip2-devel && \
     yum clean all
 # Install MySQL
 RUN rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2022 && \
@@ -42,7 +42,7 @@ RUN cd /build && \
     tar -xzvf chruby-0.3.9.tar.gz && \
     cd chruby-0.3.9/ && \
     make install
-RUN yum install -y bzip2 bzip2-devel
+#RUN yum install -y bzip2 bzip2-devel
 RUN ruby-install 1.9.3-p551	
 RUN echo 'source /usr/local/share/chruby/chruby.sh' >> ~/.bashrc && \
     echo 'source /usr/local/share/chruby/auto.sh' >> ~/.bashrc
@@ -56,13 +56,13 @@ ENV NODE_VERSION=16
 ENV NVM_DIR=/root/.nvm
 ENV NODE_PATH=$NVM_DIR/versions/node/v$NODE_VERSION/lib/node_modules
 ENV PATH=$NVM_DIR/versions/node/v$NODE_VERSION/bin:$PATH
+ENV PATH=${PATH}:/opt/rubies/ruby-1.9.3-p551/bin
 # Copy binaries to /usr/bin
 COPY . /app/
 RUN ls -la
 WORKDIR /app
 # Crear directorio de logs y archivo development.log
 RUN /bin/bash -l -c "mkdir -p /app/log && touch /app/log/development.log"
-ENV PATH=${PATH}:/opt/rubies/ruby-1.9.3-p551/bin
 RUN gem install bundler -v 1.17.3
 #RUN bundle install
 #RUN /bin/bash -c "source /root/.nvm/nvm.sh && bundle exec rake assets:precompile"
