@@ -64,7 +64,7 @@ WORKDIR /app
 RUN /bin/bash -l -c "mkdir -p /app/log && touch /app/log/development.log"
 ENV PATH=${PATH}:/opt/rubies/ruby-1.9.3-p551/bin
 RUN gem install bundler -v 1.17.3
-RUN bundle install
+#RUN bundle install
 #RUN /bin/bash -c "source /root/.nvm/nvm.sh && bundle exec rake assets:precompile"
  
 # Expose ports
