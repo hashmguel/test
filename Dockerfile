@@ -64,7 +64,7 @@ WORKDIR /app
 # Crear directorio de logs y archivo development.log
 RUN /bin/bash -l -c "mkdir -p /app/log && touch /app/log/development.log"
 RUN gem install bundler -v 1.17.3
-RUN bundle install
+#RUN bundle install
 #RUN /bin/bash -c "source /root/.nvm/nvm.sh && bundle exec rake assets:precompile"
  
 # Expose ports
