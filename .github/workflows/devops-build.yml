@@ -51,6 +51,9 @@ jobs:
         run: |
           echo "Continue with docker-compose"
           sleep 5
+          ls
+          pwd
+          ls -R
         #bundle exec rails assets:precompile
       
       
