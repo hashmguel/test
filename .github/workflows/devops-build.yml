@@ -52,3 +52,7 @@ jobs:
           echo "Continue with docker-compose"
           sleep 5
         #bundle exec rails assets:precompile
+      
+      
+      - name: Build and run Docker Compose
+        run: docker-compose  up -d

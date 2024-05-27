@@ -1,0 +1,45 @@
+version: '2'
+services:
+  mysql:
+    image: mysql:5.7
+    restart: always
+    container_name: dbmysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=abc123
+      - MYSQL_DATABASE=matrix_development
+      - MYSQL_USER=test-user
+      - MYSQL_PASSWORD=abc123
+    ports:
+      - "3306:3306"
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    #volumes: 
+      #- ".:/app"
+      #- "./log/development.log:/app/log/development.log"
+    ports:
+      - "3001:3000"
+    depends_on:
+      - mysql
+    container_name: app
+    links:
+      - mysql
+    environment:
+      BUNDLER_VERSION: '1.17.3'
+      MATRIX_SITE_NAME: 'app'
+      MATRIX_ENABLE_CALSIL: ''
+      MATRIX_ENABLE_SPHERES: ''
+      MYSQL_USER: 'root'
+      MYSQL_PASS: 'abc123' # Aseguré que la variable MYSQL_PASS coincida con MYSQL_PASSWORD en mysql.
+      MYSQL_HOST: 'dbmysql'
+      MYSQL_PORT: '3306'
+      MYSQL_SOCKET: ''
+      MYSQL_DBNAME: 'matrix_development'
+      RAILS_ENV: 'development'
+    command: /bin/bash -c "source /root/.nvm/nvm.sh && gem list && sleep 20"
+            # source /root/.nvm/nvm.sh && rake db:migrate && /usr/sbin/init && bundle exec rake assets:precompile
+ 
+
+#volumes:
+  #mysql-data:
