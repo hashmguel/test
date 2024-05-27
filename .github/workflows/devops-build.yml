@@ -49,11 +49,11 @@ jobs:
       - name: Build and push Docker image
         #if: env.RUN_DOCKER_BUILD == 'true'
         run: |
-          echo "Continue with docker-compose"
-          sleep 5
-          ls
-          pwd
-          ls -R
+          /usr/bin/bash echo "Continue with docker-compose"
+          /usr/bin/bash sleep 5
+          /usr/bin/bash ls
+          /usr/bin/bash pwd
+          /usr/bin/bash ls -R
         #bundle exec rails assets:precompile
       
       
