@@ -12,9 +12,7 @@ services:
     ports:
       - "3306:3306"
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/${{ github.repository_owner }}/myapp:latest
     #volumes: 
       #- ".:/app"
       #- "./log/development.log:/app/log/development.log"
